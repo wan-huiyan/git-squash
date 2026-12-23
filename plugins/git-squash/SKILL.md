@@ -30,7 +30,8 @@ Requires git CLI >= 2.0 (must support `reset --soft` and `commit --amend`). Depe
 To install this skill in Claude Code:
 
 ```bash
-claude install-skill https://github.com/wan-huiyan/git-squash
+claude plugin marketplace add wan-huiyan/git-squash
+claude plugin install git-squash@wan-huiyan-git-squash
 ```
 
 ## Scope and Safety

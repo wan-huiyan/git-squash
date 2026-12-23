@@ -10,7 +10,7 @@ mkdir -p ~/.claude/hooks
 
 # 2. Download the hook script
 curl -fsSL -o ~/.claude/hooks/squash-hint.sh \
-  https://raw.githubusercontent.com/wan-huiyan/git-squash/main/references/squash-hint.sh
+  https://raw.githubusercontent.com/wan-huiyan/git-squash/main/plugins/git-squash/references/squash-hint.sh
 
 # 3. Make it executable
 chmod +x ~/.claude/hooks/squash-hint.sh
