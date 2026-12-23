@@ -10,7 +10,7 @@
       "name": "git-squash",
       "source": "./plugins/git-squash",
       "description": "Smart git commit squashing with auto-detection of trivial commits",
-      "version": "1.1.0"
+      "version": "1.1.1"
     }
   ]
 }

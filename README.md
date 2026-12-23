@@ -1,4 +1,13 @@
 # Git Squash
+
+> [!NOTE]
+> **Retired. Git already does this.**
+>
+> - Mark a small fix for the commit it belongs to, then fold it in: `git commit --fixup <commit>`, then `git rebase -i --autosquash <commit>^`.
+> - Let a tool find the right commit for your staged changes: [git-absorb](https://github.com/tummychow/git-absorb). Install with `brew install git-absorb`, then `git absorb --and-rebase`.
+>
+> Known faults in the optional after-commit hook, not fixed: it stays silent for chained commands such as `git add f && git commit`, and it prints invalid JSON when the commit message contains double quotes.
+
 [![GitHub release](https://img.shields.io/github/v/release/wan-huiyan/git-squash)](https://github.com/wan-huiyan/git-squash/releases) [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://claude.com/claude-code) [![license](https://img.shields.io/github/license/wan-huiyan/git-squash)](LICENSE) [![last commit](https://img.shields.io/github/last-commit/wan-huiyan/git-squash)](https://github.com/wan-huiyan/git-squash/commits)
 
 Noisy commit history buries meaningful changes and makes PRs hard to review. This skill auto-detects trivial commits — using message patterns, diff size, and timing heuristics — and squashes them with a single command.
@@ -31,9 +40,10 @@ claude plugin marketplace add wan-huiyan/git-squash
 claude plugin install git-squash@wan-huiyan-git-squash
 ```
 
-**Claude Code (git clone):**
+**Claude Code (copy install):**
 ```bash
-git clone https://github.com/wan-huiyan/git-squash.git ~/.claude/skills/git-squash
+git clone --depth 1 https://github.com/wan-huiyan/git-squash.git /tmp/git-squash
+mkdir -p ~/.claude/skills && cp -R /tmp/git-squash/plugins/git-squash ~/.claude/skills/git-squash
 ```
 
 **Cursor** (2.4+):
@@ -48,7 +58,7 @@ npx skills add wan-huiyan/git-squash --global
 
 ## Optional: Auto-hint after every commit
 
-Add a Claude Code hook so you get automatic squash suggestions after every `git commit`. See [SKILL.md](SKILL.md#suggested-hook-auto-detect-after-every-commit) for the full setup (hook config + shell script).
+Add a Claude Code hook so you get automatic squash suggestions after every `git commit`. See [the hook setup](plugins/git-squash/references/squash-hint-hook.md) for the config and the script, and read the faults listed at the top first.
 
 **What it looks like:**
 ```
@@ -111,7 +121,7 @@ Scores are additive (capped at 100). A commit matching signals from 2+ categorie
 
 ## What This Catches
 
-- **"Fix typo" → "fix another typo" → "one more typo"** chains — squashes automatically
+- **"Fix typo" → "fix another typo" → "one more typo"** chains — flags them and offers to squash
 - **Rapid-fire commits** from the same author touching the same files — flags as likely fixups
 - **Rename-then-fix** patterns — a rename followed by a reference update in the same files
 - **Forgotten files** — "oops forgot to add X" commits that should have been in the previous
@@ -152,6 +162,7 @@ Scores are additive (capped at 100). A commit matching signals from 2+ categorie
 
 | Version | Changes |
 |---------|---------|
+| 1.1.1 | Retired in favour of `git commit --fixup` and git-absorb. Fixed the install lines and the hook download address |
 | 1.1.0 | Enrich trigger description, add eval suite, add composability metadata |
 | 1.0.0 | Initial release: 3 modes (amend, squash N, auto-detect), 0-100 scoring with 3 signal categories, safety checks |
 

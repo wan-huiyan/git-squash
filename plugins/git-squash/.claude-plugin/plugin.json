@@ -1,7 +1,7 @@
 {
   "name": "git-squash",
   "description": "Smart git commit squashing with auto-detection of trivial commits via message, diff, and timing heuristics",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": {
     "name": "Huiyan Wan"
   },
